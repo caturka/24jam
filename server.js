@@ -7,7 +7,6 @@ app.use(express.static(path.join(__dirname)));
 app.post('/api/chat', async (req, res) => {
   try {
     const userMessages = req.body.messages || [];
-    // Otak KING BANGCATS, Bos. Jangan dihapus, Bos.
     const messages = [
       {
         role: 'system',
@@ -18,7 +17,7 @@ app.post('/api/chat', async (req, res) => {
     const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${process.env.OPENROUTER_API_KEY}`,
+        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
         'Content-Type': 'application/json',
         'HTTP-Referer': 'https://bangcats.id',
         'X-Title': 'KING BANGCATS'
@@ -30,7 +29,7 @@ app.post('/api/chat', async (req, res) => {
       })
     });
     const data = await r.json();
-    console.log('OPENROUTER:', JSON.stringify(data).slice(0,1000));
+    console.log('OPENROUTER:', JSON.stringify(data).slice(0,500));
     if (!data.choices) {
       return res.json({ choices: [{ message: { content: 'Waduh Bos, OpenRouter error Bos: ' + JSON.stringify(data.error) } }] });
     }
