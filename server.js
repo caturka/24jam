@@ -7,6 +7,7 @@ app.use(express.static(path.join(__dirname)));
 app.post('/api/chat', async (req, res) => {
   try {
     const userMessages = req.body.messages || [];
+    // Otak KING BANGCATS, Bos. Jangan dihapus, Bos.
     const messages = [
       {
         role: 'system',
@@ -14,24 +15,21 @@ app.post('/api/chat', async (req, res) => {
       },
       ...userMessages
     ];
-    const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
-        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
-        'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://bangcats.id',
-        'X-Title': 'KING BANGCATS'
+        'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
         model: 'openai/gpt-oss-120b',
-        messages: messages,
-        temperature: 0.8
+        messages: messages
       })
     });
     const data = await r.json();
-    console.log('OPENROUTER:', JSON.stringify(data).slice(0,500));
+    console.log('GROQ:', JSON.stringify(data).slice(0,1000));
     if (!data.choices) {
-      return res.json({ choices: [{ message: { content: 'Waduh Bos, OpenRouter error Bos: ' + JSON.stringify(data.error) } }] });
+      return res.json({ choices: [{ message: { content: 'Waduh Bos, Groq error Bos: ' + JSON.stringify(data.error) } }] });
     }
     res.json(data);
   } catch (e) {
